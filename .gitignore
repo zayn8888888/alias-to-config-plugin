@@ -7,6 +7,5 @@ yarn-error.log*
 coverage/
 .nyc_output
 .vitest/
-dist/
 .DS_Store
 Thumbs.db

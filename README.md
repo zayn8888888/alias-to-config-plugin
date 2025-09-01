@@ -34,16 +34,47 @@ pnpm add alias-to-config-plugin --dev
 
 ## 🚀 Usage
 
+### Import Methods
+
+You can import the plugins using different methods:
+
+#### Method 1: Named Import (Recommended)
+
+```javascript
+import {
+  ViteAliasToConfigPlugin,
+  WebpackAliasToConfigPlugin,
+} from "alias-to-config-plugin";
+```
+
+#### Method 2: Subpath Import
+
+```javascript
+// For Vite
+import ViteAliasToConfigPlugin from "alias-to-config-plugin/vite";
+
+// For Webpack
+import WebpackAliasToConfigPlugin from "alias-to-config-plugin/webpack";
+```
+
+#### Method 3: CommonJS (Webpack)
+
+```javascript
+const { WebpackAliasToConfigPlugin } = require("alias-to-config-plugin");
+// or
+const WebpackAliasToConfigPlugin = require("alias-to-config-plugin/webpack");
+```
+
 ### Vite Plugin
 
 ```javascript
 // vite.config.js
 import { defineConfig } from "vite";
-import { ViteAliasToConfigPlugin } from "alias-to-config-plugin";
+import createAliasToConfigPlugin from "alias-to-config-plugin/vite";
 
 export default defineConfig({
   plugins: [
-    ViteAliasToConfigPlugin({
+    createAliasToConfigPlugin({
       // Optional: custom jsconfig.json path
       configPath: "./jsconfig.json",
       // Optional: custom baseUrl
@@ -181,10 +212,7 @@ ViteAliasToConfigPlugin({
 
 ## 🔗 Compatibility
 
-- **Node.js**: >= 18.0.0
-- **Vite**: >= 2.0.0
-- **Webpack**: >= 4.0.0
-- **TypeScript**: >= 4.0.0
+- **Node.js**: >= 14.0.0
 
 ## 📊 Performance
 

@@ -1,0 +1,1 @@
+{"version":3,"file":"webpack.d.ts","sourceRoot":"","sources":["../../src/webpack.ts"],"names":[],"mappings":"AAAA,OAAO,KAAK,EAAE,eAAe,EAAE,MAAM,SAAS,CAAC;AAC/C,OAAO,eAAe,MAAM,sBAAsB,CAAC;AAEnD;;GAEG;AACH,cAAM,0BAA2B,SAAQ,eAAe;IACtD,KAAK,CAAC,QAAQ,EAAE,eAAe;CAMhC;AAGD,mBAAmB,SAAS,CAAC;AAC7B,eAAe,0BAA0B,CAAC;AAC1C,OAAO,EAAE,0BAA0B,EAAE,CAAC"}

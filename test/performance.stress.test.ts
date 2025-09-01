@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import ConfigGenerator from "../src/configGenerator";
-
 describe("性能测试（大规模别名）", () => {
   it("处理 1500 个别名应在合理时间内完成（< 1000ms）", () => {
     const gen = new ConfigGenerator({ configPath: "noop.json" });

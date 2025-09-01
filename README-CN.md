@@ -34,16 +34,41 @@ pnpm add alias-to-config-plugin --dev
 
 ## 🚀 使用方法
 
+### 导入方式
+
+您可以使用不同的方式导入插件：
+
+#### 方式一：命名导入（推荐）
+```javascript
+import { ViteAliasToConfigPlugin, WebpackAliasToConfigPlugin } from "alias-to-config-plugin";
+```
+
+#### 方式二：子路径导入
+```javascript
+// Vite 插件
+import ViteAliasToConfigPlugin from "alias-to-config-plugin/vite";
+
+// Webpack 插件
+import WebpackAliasToConfigPlugin from "alias-to-config-plugin/webpack";
+```
+
+#### 方式三：CommonJS（Webpack）
+```javascript
+const { WebpackAliasToConfigPlugin } = require("alias-to-config-plugin");
+// 或者
+const WebpackAliasToConfigPlugin = require("alias-to-config-plugin/webpack");
+```
+
 ### Vite 插件
 
 ```javascript
 // vite.config.js
 import { defineConfig } from "vite";
-import { ViteAliasToConfigPlugin } from "alias-to-config-plugin";
+import createAliasToConfigPlugin from "alias-to-config-plugin/vite";
 
 export default defineConfig({
   plugins: [
-    ViteAliasToConfigPlugin({
+    createAliasToConfigPlugin({
       // 可选：自定义 jsconfig.json 路径
       configPath: "./jsconfig.json",
       // 可选：自定义 baseUrl
@@ -181,10 +206,7 @@ ViteAliasToConfigPlugin({
 
 ## 🔗 兼容性
 
-- **Node.js**: >= 18.0.0
-- **Vite**: >= 2.0.0
-- **Webpack**: >= 4.0.0
-- **TypeScript**: >= 4.0.0
+- **Node.js**: >= 14.0.0
 
 ## 📊 性能
 

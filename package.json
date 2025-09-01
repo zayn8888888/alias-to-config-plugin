@@ -1,18 +1,41 @@
 {
   "name": "alias-to-config-plugin",
-  "version": "1.0.0",
+  "version": "1.0.4",
   "description": "Automatically generate jsconfig.json/tsconfig.json path mappings from Webpack/Vite alias configurations",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",
   "types": "dist/esm/index.d.ts",
+  "type": "module",
   "exports": {
     ".": {
       "types": "./dist/esm/index.d.ts",
       "import": "./dist/esm/index.js",
       "require": "./dist/cjs/index.js"
+    },
+    "./vite": {
+      "types": "./dist/esm/vite.d.ts",
+      "import": "./dist/esm/vite.js",
+      "require": "./dist/cjs/vite.js"
+    },
+    "./webpack": {
+      "types": "./dist/esm/webpack.d.ts",
+      "import": "./dist/esm/webpack.js",
+      "require": "./dist/cjs/webpack.js"
     }
   },
-  "type": "module",
+  "typesVersions": {
+    "*": {
+      ".": [
+        "./dist/esm/index.d.ts"
+      ],
+      "vite": [
+        "./dist/esm/vite.d.ts"
+      ],
+      "webpack": [
+        "./dist/esm/webpack.d.ts"
+      ]
+    }
+  },
   "scripts": {
     "build:esm": "tsc -p tsconfig.esm.json",
     "build": "tsc && npm run build:esm",
@@ -48,13 +71,24 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "README-CN.md",
+    "package.json"
   ],
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=14.0.0"
   },
   "peerDependencies": {
-    "vite": ">=2.0.0"
+    "vite": ">=2.0.0",
+    "webpack": ">=4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    },
+    "webpack": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@eslint/js": "^9.30.1",
@@ -66,8 +100,5 @@
     "eslint": "^9.30.1",
     "typescript": "^5.0.0",
     "vitest": "^3.2.4"
-  },
-  "dependencies": {
-    "picomatch": "^4.0.2"
   }
 }
