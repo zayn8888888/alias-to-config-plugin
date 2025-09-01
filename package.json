@@ -1,6 +1,6 @@
 {
   "name": "alias-to-config-plugin",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Automatically generate jsconfig.json/tsconfig.json path mappings from Webpack/Vite alias configurations",
   "main": "dist/cjs/index.js",
   "module": "dist/esm/index.js",

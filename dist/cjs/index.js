@@ -13,6 +13,12 @@ var __createBinding = (this && this.__createBinding) || (Object.create ? (functi
 var __exportStar = (this && this.__exportStar) || function(m, exports) {
     for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports, p)) __createBinding(exports, m, p);
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.ConfigGenerator = void 0;
 __exportStar(require("./webpack.js"), exports);
 __exportStar(require("./vite.js"), exports);
+const configGenerator_js_1 = __importDefault(require("./configGenerator.js"));
+exports.ConfigGenerator = configGenerator_js_1.default;

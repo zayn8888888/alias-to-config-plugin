@@ -140,7 +140,6 @@ generator.generateConfig({
 | `excludeAlias`        | `string[]` | `[]`     | 要排除的别名名称数组                  |
 | `excludeAliasReg`     | `RegExp`   | `null`   | 排除别名的正则表达式模式              |
 | `excludeAliasPathReg` | `RegExp`   | `null`   | 排除路径的正则表达式模式              |
-| `needExtend`          | `boolean`  | `false`  | 为库开发生成 jsconfig-extend.json     |
 
 ## 🔧 工作原理
 
@@ -193,14 +192,6 @@ ViteAliasToConfigPlugin({
   excludeAlias: ["@test", "@mock"],
   excludeAliasReg: /^@(test|mock)/,
   excludeAliasPathReg: /node_modules/,
-});
-```
-
-### 库开发
-
-```javascript
-ViteAliasToConfigPlugin({
-  needExtend: true, // 为使用者生成 jsconfig-extend.json 以extend 获取提示
 });
 ```
 

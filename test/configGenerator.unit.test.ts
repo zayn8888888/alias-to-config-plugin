@@ -82,14 +82,6 @@ describe("ConfigGenerator - 单元测试", () => {
     writeSpy.mockRestore();
   });
 
-  it("needExtend: 缺少 package.json name 时跳过并告警，不抛错", () => {
-    const gen = new ConfigGenerator({ configPath, needExtend: true });
-    const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
-    gen.generateConfig({ "@": "src" });
-    expect(warnSpy).toHaveBeenCalled();
-    warnSpy.mockRestore();
-  });
-
   // 新增：Webpack数组别名支持测试
   it("convertpackAliasToJSConfigPaths: 支持Webpack数组形式别名（完整fallback机制）", () => {
     const gen = new ConfigGenerator({ configPath });

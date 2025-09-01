@@ -146,7 +146,6 @@ generator.generateConfig({
 | `excludeAlias`        | `string[]` | `[]`          | Array of alias names to exclude                       |
 | `excludeAliasReg`     | `RegExp`   | `null`        | Regex pattern to exclude aliases                      |
 | `excludeAliasPathReg` | `RegExp`   | `null`        | Regex pattern to exclude paths                        |
-| `needExtend`          | `boolean`  | `false`       | Generate jsconfig-extend.json for library development |
 
 ## 🔧 How It Works
 
@@ -199,14 +198,6 @@ ViteAliasToConfigPlugin({
   excludeAlias: ["@test", "@mock"],
   excludeAliasReg: /^@(test|mock)/,
   excludeAliasPathReg: /node_modules/,
-});
-```
-
-### Library Development
-
-```javascript
-ViteAliasToConfigPlugin({
-  needExtend: true, // Generates jsconfig-extend.json for consumers to extend
 });
 ```
 
