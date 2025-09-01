@@ -38,11 +38,6 @@ export interface ConfigGeneratorOptions {
      * @example /^@test/
      */
     excludeAliasPathReg?: RegExp | null;
-    /**
-     * 是否需要生成jsconfig-extend.json 文件 开发库时可提供给使用方通过extend给出类型提示
-     * @default false
-     */
-    needExtend?: boolean;
 }
 export interface WebpackAlias {
     [key: string]: string | string[];

@@ -9,12 +9,11 @@ export default class ConfigGenerator {
      * 构造函数
      * @param options 配置选项
      * @param options.enable 是否启用插件 默认为true
-     * @param options.configPath jsconfig.json文件路径 默认为项目根目录下的jsconfig.json
+     * @param options.configPath jsconfig.json文件路径 默认为项目根目录下的jsconfig.json/tsconfig.json
      * @param options.baseUrl 自定义baseUrl
      * @param options.excludeAlias 排除的别名（不需要同步到jsconfig的别名）
      * @param options.excludeAliasReg 排除的别名正则表达式
      * @param options.excludeAliasPathReg 排除的路径正则表达式
-     * @param options.needExtend 是否需要生成jsconfig-extend.json
      */
     // 在构造函数中添加智能检测逻辑
     constructor(options = {}) {
@@ -37,7 +36,6 @@ export default class ConfigGenerator {
             excludeAlias: options.excludeAlias || [],
             excludeAliasReg: options.excludeAliasReg || null,
             excludeAliasPathReg: options.excludeAliasPathReg || null,
-            needExtend: false,
             ...options,
         };
     }
@@ -90,39 +88,6 @@ export default class ConfigGenerator {
             fs.writeFileSync(this.options.configPath, nextContent, "utf8");
             console.log(`[aliasToConfigPlugin] : 📁 Config file: ${this.options.configPath}`);
             console.log(`[aliasToConfigPlugin] : 🔗 Synced aliases count: ${Object.keys(jsconfigPaths).length}`);
-            if (this.options.needExtend) {
-                // 生成 jsconfig-extend.json（容错处理）
-                try {
-                    // 从配置文件所在目录读取 package.json
-                    const projectDir = path.dirname(this.options.configPath);
-                    const pkgPath = path.resolve(projectDir, "package.json");
-                    const packageName = fs.existsSync(pkgPath)
-                        ? JSON.parse(fs.readFileSync(pkgPath, "utf8")).name
-                        : null;
-                    if (!packageName) {
-                        console.warn(`[aliasToConfigPlugin] : ⚠️ package.json not found or missing name field, skipping jsconfig-extend.json generation`);
-                    }
-                    else {
-                        const clone_mergedConfig = JSON.parse(JSON.stringify(mergedConfig));
-                        for (const item in clone_mergedConfig.compilerOptions.paths) {
-                            const itemVal = clone_mergedConfig.compilerOptions.paths[item];
-                            // 仅替换以 ./ 开头且不是 ./node_modules 的路径，保持原有逻辑
-                            if (itemVal[0].startsWith("./") &&
-                                !itemVal[0].startsWith("./node_modules")) {
-                                clone_mergedConfig.compilerOptions.paths[item] = [
-                                    itemVal[0].replace("./", `node_modules/${packageName}/`),
-                                ];
-                            }
-                        }
-                        const extendPath = path.resolve(projectDir, "jsconfig-extend.json");
-                        fs.writeFileSync(extendPath, JSON.stringify(clone_mergedConfig, null, 2), "utf8");
-                        console.log(`[aliasToConfigPlugin] : 📁 Extended config file "jsconfig-extend.json" generated`);
-                    }
-                }
-                catch (e) {
-                    console.warn(`[aliasToConfigPlugin] : ⚠️ Failed to generate jsconfig-extend.json:`, e.message);
-                }
-            }
         }
         catch (error) {
             console.error(`❌ ${this.detectConfigType().type} generation failed:`, error.message);
@@ -151,7 +116,7 @@ export default class ConfigGenerator {
         // 对象形式（Webpack/Vite）- 移除不安全的any断言
         Object.entries(packAlias).forEach(([alias, aliasPath]) => {
             // 类型安全的处理方式
-            if (typeof aliasPath === 'string') {
+            if (typeof aliasPath === "string") {
                 map[alias] = aliasPath;
             }
             else if (Array.isArray(aliasPath)) {
